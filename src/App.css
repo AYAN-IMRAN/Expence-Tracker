@@ -1,4 +1,4 @@
-
+/* ===== Global Styles ===== */
 body {
   margin: 0;
   font-family: 'Segoe UI', sans-serif;
@@ -7,33 +7,43 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh; /* Full height */
+  min-height: 100vh; /* Full height on all devices */
+  padding: 20px; /* Mobile breathing space */
 }
 
 .app-wrapper {
+  width: 100%;
   display: flex;
   justify-content: center;
-  align-items: center;
-  width: 100%;
 }
 
 .app-container {
-  width: 450px; /* 🆙 Thoda wide */
-  min-height: 400px; /* 🆙 Thodi height */
-  margin: auto;
-  padding: 35px;
+  width: 100%;
+  max-width: 500px;
   background: #1e1e1e;
   border-radius: 16px;
-  box-shadow: 0 0 25px rgba(0, 255, 200, 0.1);
+  padding: 30px;
+  box-shadow: 0 0 25px rgba(0, 255, 200, 0.08);
 }
 
+/* ===== Title ===== */
 .app-title {
   text-align: center;
-  font-size: 2.2rem;
+  font-size: 2rem;
   margin-bottom: 25px;
   color: #00e5ff;
 }
-.select-field {
+
+/* ===== Form ===== */
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.select-field,
+.input-field {
   padding: 12px;
   border-radius: 8px;
   border: none;
@@ -41,23 +51,48 @@ body {
   background-color: #2c2c2c;
   color: white;
   font-size: 1rem;
-  appearance: none;
-  margin-bottom: 10px;
 }
 
 .select-field option {
   background-color: #2c2c2c;
   color: white;
 }
+
+.input-field::placeholder {
+  color: #aaa;
+}
+
+.add-btn {
+  background-color: #00e5ff;
+  color: #000;
+  border: none;
+  padding: 12px;
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.add-btn:hover {
+  background-color: #00bcd4;
+}
+
+/* ===== Expense List ===== */
+.expense-list {
+  list-style-type: none;
+  padding: 0;
+}
+
 .expense-item {
-  background-color: #1f1f1f;
-  padding: 15px 20px;
+  background-color: #2c2c2c;
+  padding: 15px;
   border-radius: 10px;
-  margin-bottom: 15px;
+  margin-bottom: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  box-shadow: 0 0 10px rgba(0,255,200,0.05);
 }
 
 .expense-details {
@@ -85,60 +120,6 @@ body {
   color: #00e5ff;
 }
 
-
-.form-container {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  margin-bottom: 30px;
-}
-
-.input-field {
-  padding: 12px;
-  border-radius: 8px;
-  border: none;
-  outline: none;
-  background-color: #2c2c2c;
-  color: white;
-  font-size: 1rem;
-}
-
-.input-field::placeholder {
-  color: #aaa;
-}
-
-.add-btn {
-  background-color: #00e5ff;
-  color: #000;
-  border: none;
-  padding: 12px;
-  font-weight: bold;
-  font-size: 1rem;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.add-btn:hover {
-  background-color: #00bcd4;
-}
-
-.expense-list {
-  list-style-type: none;
-  padding: 0;
-}
-
-.expense-item {
-  background-color: #2c2c2c;
-  padding: 12px;
-  border-radius: 10px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-  box-shadow: 0 0 10px rgba(0,255,200,0.05);
-}
-
 .delete-btn {
   background-color: transparent;
   border: none;
@@ -158,4 +139,26 @@ body {
   font-size: 1.3rem;
   font-weight: bold;
   color: #00e676;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .app-container {
+    padding: 20px;
+  }
+
+  .app-title {
+    font-size: 1.7rem;
+  }
+
+  .expense-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .expense-meta {
+    justify-content: space-between;
+    width: 100%;
+  }
 }
